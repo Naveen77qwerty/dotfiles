@@ -48,7 +48,7 @@ rename = 'R'
 
 [sidebar]
 auto_hide_width = 700
-hidden_quick_access = [ 'Pictures', 'Downloads' ]
+hidden_quick_access = []
 position = 'left'
 visible = true
 width = 200
