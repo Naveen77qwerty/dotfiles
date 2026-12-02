@@ -36,7 +36,7 @@ The configuration focuses on a consistent visual experience, practical desktop c
 
 ### 3. Desktop Environment Runthrough
 
-![Noctalia Dekstop Environment](../assets/noctalia/dekstop-env-runthrough.gif)
+![Noctalia Dekstop Environment](../assets/noctalia/desktop-env-runthrough.gif)
 
 ## Repository structure
 
