@@ -180,5 +180,6 @@
     "editor.formatOnSave": true
   },
   "python-envs.terminal.autoActivationType": "off",
-  "python.terminal.activateEnvironment": false
+  "python.terminal.activateEnvironment": false,
+  "explorer.confirmPasteNative": false
 }
