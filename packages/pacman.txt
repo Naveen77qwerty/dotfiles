@@ -18,3 +18,12 @@ easyeffects
 obs-studio
 vlc
 gamescope
+clang
+gdb
+python
+nodejs
+npm
+typescript
+sqlite
+rust
+go
