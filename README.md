@@ -28,14 +28,66 @@ Managed using Git and GNU Stow.
 - `packages/` – Package installation lists
 - `scripts/` – Helper scripts
 
-## Management
+## Requirements
 
-GNU Stow manages configuration symlinks.
-
-Git tracks configuration changes and synchronises them with GitHub.
-
-Changes are committed and pushed manually.
+- CachyOS / Arch Linux
+- Git
+- GNU Stow
+- An AUR helper (`yay` or `paru`) for AUR packages
 
 ## Installation
 
-A fresh-system installation script (`install.sh`) will be added later.
+A fresh-system installation script (`install.sh`) will handle package installation, asset deployment and configuration setup.
+
+For now, configurations can be linked manually using GNU Stow.
+
+## Configuration management
+
+GNU Stow manages symlinks from this repository to the home directory.
+
+To activate all configuration packages:
+
+```fish
+cd ~/.dotfiles
+
+stow --target="$HOME" hyprland noctalia kitty fish yazi fastfetch hyprfm gtk qt uwsm environment btop easyeffects obs vlc micro spicetify vscode
+```
+
+To remove the symlinks:
+
+```fish
+stow -D --target="$HOME" hyprland noctalia kitty fish yazi fastfetch hyprfm gtk qt uwsm environment btop easyeffects obs vlc micro spicetify vscode
+```
+
+Changes made to managed configuration files are reflected directly in this repository.
+
+## Package lists
+
+- `packages/pacman.txt` – Official repository packages
+- `packages/aur.txt` – AUR packages
+- `packages/manual.txt` – Assets requiring manual deployment
+
+## Git workflow
+
+Changes are committed and pushed manually.
+
+```fish
+cd ~/.dotfiles
+
+git status
+git add .
+git commit -m "Update dotfiles"
+git push
+```
+
+To retrieve updates:
+
+```fish
+git pull
+```
+
+## Notes
+
+- Application runtime data, caches, credentials and personal profiles are intentionally excluded.
+- Hardware-specific configuration is preserved where required.
+- Review configuration changes before committing or pushing them.
