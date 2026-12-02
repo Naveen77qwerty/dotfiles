@@ -1,0 +1,771 @@
+config_version = 20
+
+[audio]
+colorize_icons = true
+
+[bar.default]
+background_opacity = 0.0
+border = "hover"
+capsule = true
+capsule_border = "primary"
+capsule_fill = "on_primary"
+capsule_foreground = "primary"
+capsule_radius = 4
+capsule_thickness = 0.8599999845027924
+center = [ "clock" ]
+color = "primary"
+concave_edge_corners = false
+end = [ "audio_visualizer", "media", "network", "bluetooth", "volume", "battery", "session" ]
+font_family = "JetBrains Mono ExtraLight"
+font_scale = 0.9499999862164259
+font_weight = 200
+icon_color = "primary"
+margin_edge = 3
+margin_ends = 1
+padding = 10
+panel_overlap = 3
+radius = 5
+radius_bottom_left = 5
+radius_bottom_right = 5
+radius_top_left = 5
+radius_top_right = 5
+scale = 1.0000000074505806
+shadow = false
+start = [ "launcher", "workspaces", "active_window", "group:g1" ]
+thickness = 34
+widget_spacing = 10
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "primary"
+    border_width = 1.0
+    enabled = true
+    fill = "on_primary"
+    foreground = "primary"
+    id = "g1"
+    members = [ "cpu", "temp", "sysmon_3", "network_rx", "network_tx" ]
+    opacity = 1.0
+    padding = 6.0
+    radius = 4.0
+
+[battery.device."/org/freedesktop/UPower/devices/headset_dev_2C_BE_EE_2D_AB_62"]
+warning_threshold = 10
+
+[brightness]
+enable_ddcutil = true
+minimum_brightness = 0.2199999950826168
+sync_all_monitors = true
+
+[calendar]
+enabled = true
+event_time_format = "%H:%M:%S"
+refresh_minutes = 20
+
+    [calendar.account.personal_google]
+    color = "#FFFFFF"
+    name = "Main Calendar"
+    type = "google"
+
+    [calendar.reminders]
+    default_lead_minutes = 5
+
+[control_center]
+show_avatar_border = false
+
+    [control_center.calendar]
+    hide_past_events = true
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [
+    "desktop-widget-000000000000000a",
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000003",
+    "desktop-widget-0000000000000004",
+    "desktop-widget-0000000000000005",
+    "desktop-widget-0000000000000006",
+    "desktop-widget-0000000000000007",
+    "desktop-widget-0000000000000008",
+    "desktop-widget-000000000000000b",
+    "desktop-widget-000000000000000c",
+    "desktop-widget-000000000000000d"
+]
+
+    [desktop_widgets.grid]
+    cell_size = 8
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 216.0
+    box_width = 696.0
+    cx = 384.0000305175781
+    cy = 966.5
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background_color = "on_primary"
+        background_opacity = 0.0
+        background_padding = 16
+        background_radius = 19
+        clock_style = "digital"
+        color = "hover"
+        font_family = "JetBrains Mono NL Thin"
+        format = "{:%H:%M:%S}"
+        show_seconds = true
+        timezone = ""
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 64.0
+    box_width = 64.0
+    cx = 1604.0
+    cy = 1042.5
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        command = "hyprfm Documents & disown"
+        glyph = "file-type-doc"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 64.0
+    box_width = 64.0
+    cx = 1700.0
+    cy = 1042.5
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        background = false
+        command = "spotify & disown"
+        glyph = "brand-spotify"
+        label = ""
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000005]
+    box_height = 64.0
+    box_width = 64.0
+    cx = 1508.0
+    cy = 1042.5
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
+        background = false
+        command = "zen-browser & disown"
+        glyph = "browser-maximize"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 128.0
+    box_width = 256.0
+    cx = 164.0
+    cy = 154.5
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        background_opacity = 0.0
+        background_padding = 13
+        background_radius = 19
+        color = "hover"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000007]
+    box_height = 56.0
+    box_width = 56.0
+    cx = 1700.0
+    cy = 946.5000610351562
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
+        background = false
+        command = "kitty"
+        glyph = "terminal-2"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000008]
+    box_height = 64.0
+    box_width = 64.0
+    cx = 1604.0
+    cy = 946.5000610351562
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000008.settings]
+        background = false
+        command = "code"
+        glyph = "brand-visual-studio"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-000000000000000a]
+    box_height = 216.0
+    box_width = 696.0
+    cx = 412.0
+    cy = 200.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000a.settings]
+        background_color = "on_primary"
+        background_opacity = 0.0
+        background_padding = 16
+        background_radius = 19
+        clock_style = "digital"
+        color = "hover"
+        font_family = "JetBrains Mono NL Thin"
+        format = "{:%H:%M:%S}"
+        show_seconds = true
+        timezone = ""
+
+    [desktop_widgets.widget.desktop-widget-000000000000000b]
+    box_height = 56.0
+    box_width = 56.0
+    cx = 1792.0
+    cy = 988.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000b.settings]
+        background = false
+        command = """brave-origin --app=https://web.whatsapp.com/ & disown
+"""
+        glyph = "brand-whatsapp"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-000000000000000c]
+    box_height = 64.0
+    box_width = 64.0
+    cx = 1700.0
+    cy = 850.5
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000c.settings]
+        background = false
+        command = """brave-origin --app=https://web.whatsapp.com/ & disown
+"""
+        glyph = "brand-whatsapp"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-000000000000000d]
+    box_height = 224.0
+    box_width = 776.0
+    cx = 452.0
+    cy = 188.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000d.settings]
+        background_color = "on_primary"
+        background_opacity = 0.0
+        background_padding = 16
+        background_radius = 19
+        clock_style = "digital"
+        color = "hover"
+        font_family = "JetBrains Mono NL Thin"
+        format = "{:%H:%M:%S}"
+        show_seconds = true
+        timezone = ""
+
+[dock]
+background_opacity = 0.7999999821186066
+colorize_icons = true
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = false
+    timeout = 660.0
+
+[location]
+address = "Ettimadai, India"
+sunset = "23:00"
+
+[lockscreen]
+blur_intensity = 0.19999999552965164
+fingerprint = false
+monitors = [ "eDP-1", "DP-1", "HDMI-A-1" ]
+tint_intensity = 0.35999999195337296
+transition = [ "honeycomb", "pixel" ]
+transition_duration = 800
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-widget-0000000000000004",
+    "lockscreen-widget-0000000000000005",
+    "lockscreen-widget-0000000000000006",
+    "lockscreen-widget-0000000000000007"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 128.0
+    box_width = 810.0
+    cx = 565.0
+    cy = 892.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.75
+        background_radius = 12.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = false
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 128.0
+    box_width = 720.0
+    cx = 512.0
+    cy = 940.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = false
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 128.0
+    box_width = 720.0
+    cx = 900.0
+    cy = 594.5
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.75
+        background_radius = 12.0
+        center_password_text = true
+        input_opacity = 0.92
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 224.0
+    box_width = 752.0
+    cx = 1388.0
+    cy = 146.5
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background_color = "surface_container"
+        background_opacity = 0.0
+        background_padding = 13
+        background_radius = 19
+        font_family = "JetBrains Mono Thin"
+        format = "{:%H:%M:%S}"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
+    box_height = 112.0
+    box_width = 256.0
+    cx = 156.0
+    cy = 83.30000305175781
+    output = "eDP-1"
+    placement_height = 1125.0
+    placement_width = 1800.0
+    rotation = 0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
+        background_opacity = 0.0
+        background_padding = 12
+        background_radius = 19
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 192.0
+    box_width = 576.0
+    cx = 352.0
+    cy = 156.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        background_opacity = 0.0
+        background_radius = 18
+        clock_style = "digital"
+        format = "{:%H:%M:%S}"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000005]
+    box_height = 448.0
+    box_width = 656.0
+    cx = 1560.0
+    cy = 251.99998474121094
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "calendar"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1518.39990234375
+    cy = 268.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "calendar"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
+    box_height = 224.0
+    box_width = 720.0
+    cx = 400.0000305175781
+    cy = 156.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
+        background_color = "surface_container"
+        background_opacity = 0.0
+        background_padding = 13
+        background_radius = 19
+        font_family = "JetBrains Mono Thin"
+        format = "{:%H:%M:%S}"
+
+[notification]
+colorize_icons = true
+
+[shell]
+app_icon_color = "primary"
+circular_avatar = false
+font_family = "JetBrains Mono Light"
+polkit_colorize_icons = true
+screen_time_colorize_icons = true
+screen_time_enabled = true
+telemetry_enabled = true
+
+    [shell.animation]
+    speed = 0.800000011920929
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.launcher]
+    app_grid = true
+    colorize_icons = true
+    default_view = "all"
+    sort_by_usage = false
+
+    [shell.panel]
+    control_center_placement = "floating"
+    floating_offset = 9
+    list_item_background = true
+    transparency_mode = "glass"
+    wallpaper_placement = "floating"
+
+    [shell.session]
+    grid_columns = 2
+
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "1"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        countdown_seconds = 3.0
+        enabled = true
+        shortcut = "2"
+        variant = "destructive"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 3.0
+        enabled = true
+        shortcut = "3"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "logout"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "4"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        countdown_seconds = 3.0
+        enabled = true
+        shortcut = "5"
+        variant = "default"
+
+    [shell.window_switcher]
+    colorize_icons = true
+
+[system.monitor]
+cpu_temp_critical_threshold = 100
+ram_pct_critical_threshold = 100
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-monochrome"
+
+    [theme.templates]
+    builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "qt" ]
+    community_ids = [ "brave-origin" ]
+
+[wallpaper]
+per_monitor_directories = true
+transition = [ "honeycomb", "pixel" ]
+transition_duration = 1000
+transition_on_startup = true
+
+    [wallpaper.default]
+    path = "/home/maverick/Pictures/Wallpapers/city_scape(1).jpg"
+
+    [wallpaper.last]
+    path = "/home/maverick/Pictures/Wallpapers/city_scape(1).jpg"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/maverick/Pictures/Wallpapers/evencity_1.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/maverick/Pictures/Wallpapers/evencity_1.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/maverick/Pictures/Wallpapers/city_scape(1).jpg"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/maverick/Pictures/Wallpapers/city_scape(1).jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-monochrome"
+
+    [[wallpaper.favorite]]
+    path = "/home/maverick/Pictures/Wallpapers/evencity_1.jpg"
+
+[widget.active_window]
+colorize_icons = true
+display = "text_only"
+max_length = 150
+title_scroll = "always"
+
+    [widget.active_window.actions]
+    scroll_down = "window-switcher"
+    scroll_left = "window-switcher"
+    scroll_right = "window-switcher"
+    scroll_up = "window-switcher"
+
+[widget.audio_visualizer]
+bands = 106
+color_2 = "outline_variant"
+mirrored = false
+reversed = true
+width = 100
+
+[widget.bluetooth]
+show_label = true
+
+[widget.clock]
+color = "#FFFFFF"
+format = "{:%a %H:%M:%S %d %b %Y}"
+
+[widget.cpu]
+glyph = "cpu"
+visualization = "none"
+
+[widget.launcher]
+glyph = "baseline-density-medium"
+
+[widget.media]
+art_size = 8
+capsule_radius = "auto"
+hide_album_art = true
+max_length = 180
+min_length = 78
+show_progress = true
+
+    [widget.media.actions]
+    right = "none"
+
+[widget.network]
+color = "#FFFFFF"
+show_vpn_label = true
+vpn_status = "both"
+
+[widget.network_rx]
+font_scale = 0.9500000000000001
+highlight_color = "#59CD3B"
+visualization = "none"
+
+[widget.network_tx]
+font_scale = 0.9500000000000001
+highlight_color = "#3948C6"
+visualization = "none"
+
+[widget.sysmon_3]
+glyph = "container-filled"
+stat = "ram_pct"
+visualization = "none"
+
+[widget.taskbar]
+colorize_icons = true
+
+[widget.temp]
+show_value = true
+visualization = "none"
+
+[widget.tray]
+colorize_icons = true
+
+[widget.volume]
+color = "#FFFFFF"
+peek = true
+peek_delay_ms = 0
+
+    [widget.volume.actions]
+    scroll_down = "volume-up"
+    scroll_up = "volume-down"
+
+[widget.workspaces]
+active_pill_size = 3.3000000000000003
+capsule_padding = 8
+colorize_icons = true
+empty_color = "on_primary"
+hide_when_empty = true
+inactive_pill_size = 5.1000000000000005
+label_source = "name"
+pill_scale = 0.6000000000000001
+show_labels = true
+style = "minimal"
+urgent_color = "primary"

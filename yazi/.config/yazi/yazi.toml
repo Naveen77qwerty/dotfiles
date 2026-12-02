@@ -1,0 +1,212 @@
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
+# ─────────────────────────────────────────────
+# [mgr] - file manager behaviour (was [manager] in old versions)
+# ─────────────────────────────────────────────
+[mgr]
+ratio          = [ 1, 4, 3 ]          # parent : current : preview widths. 0 hides a pane (not all three)
+sort_by        = "alphabetical"       # none | mtime | btime | extension | alphabetical | natural | size | random
+sort_sensitive = false                # true = case-sensitive sorting
+sort_reverse   = false                # true = reverse order
+sort_dir_first = true                 # folders listed before files
+sort_translit  = false                # transliterate Â->A etc. (only works with sort_by = "natural")
+linemode       = "none"               # none | size | btime | mtime | permissions | owner (info on right of each row)
+show_hidden    = false                # show dotfiles
+show_symlink   = true                 # show symlink target after the name
+scrolloff      = 5                    # rows kept above/below the cursor
+mouse_events   = [ "click", "scroll" ] # click | scroll | touch | move | drag. [] disables the mouse
+
+# ─────────────────────────────────────────────
+# [preview] - preview pane
+# ─────────────────────────────────────────────
+[preview]
+wrap            = "no"                # "yes" = word-wrap code previews
+tab_size        = 2                   # width of a tab character in previews
+max_width       = 600                 # max image preview width (run `ya cache clear` after changing)
+max_height      = 900                 # max image preview height (run `ya cache clear` after changing)
+cache_dir       = ""                  # "" = system cache dir (cleared on reboot). Set an absolute path to persist
+image_delay     = 30                  # ms to wait before sending image data (reduces lag when scrolling fast)
+image_filter    = "triangle"          # nearest | triangle | catmull-rom | lanczos3 (fast/poor -> slow/best)
+image_quality   = 75                  # 50-90, higher = better quality but more CPU/disk
+ueberzug_scale  = 1                   # Ueberzug++ only: image scale (>1 bigger, <1 smaller)
+ueberzug_offset = [ 0, 0, 0, 0 ]      # Ueberzug++ only: [x, y, width, height] offset in cells
+
+# ─────────────────────────────────────────────
+# [opener] - define the programs. Placeholders in `run`:
+#   %s  = all selected files      %s1 = first selected file (%s2, %s3 ...)
+#   %d  = their dirnames          %d1 = dirname of first file
+#   %S / %D = same but as URLs    %% = literal %
+# Flags: block = take over the terminal (TUI programs), orphan = keep running after Yazi exits
+# ─────────────────────────────────────────────
+[opener]
+# nano in the terminal for code/text files
+nano = [
+	{ run = 'nano %s', block = true, desc = "nano", for = "unix" },
+]
+
+# Loupe (GNOME image viewer) for images
+loupe = [
+	{ run = 'loupe %s1', orphan = true, desc = "Loupe", for = "linux" },
+]
+
+edit = [
+	{ run = '${EDITOR:-vi} %s', block = true, desc = "$EDITOR", for = "unix" },
+	{ run = 'code %s',    orphan = true, desc = "code",         for = "windows" },
+	{ run = 'code -w %s', block = true,  desc = "code (block)", for = "windows" },
+]
+
+open = [
+	{ run = 'xdg-open %s1',            desc = "Open", for = "linux" },
+	{ run = 'open %s',                 desc = "Open", for = "macos" },
+	{ run = 'start "" %s1', orphan = true, desc = "Open", for = "windows" },
+	{ run = 'termux-open %s1',         desc = "Open", for = "android" },
+]
+
+reveal = [
+	{ run = 'xdg-open %d1',                  desc = "Reveal", for = "linux" },
+	{ run = 'open -R %s1',                   desc = "Reveal", for = "macos" },
+	{ run = 'explorer /select,%s1', orphan = true, desc = "Reveal", for = "windows" },
+	{ run = 'termux-open %d1',               desc = "Reveal", for = "android" },
+	{ run = '''clear; exiftool %s1; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
+]
+
+extract = [
+	{ run = 'ya pub extract --list %s', desc = "Extract here", for = "unix" },
+	{ run = 'ya pub extract --list %s', desc = "Extract here", for = "windows" },
+]
+
+# VLC for audio/video
+play = [
+	{ run = 'vlc --play-and-exit %s', orphan = true, desc = "VLC", for = "unix" },
+	{ run = '''mediainfo %s1; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
+]
+
+# ─────────────────────────────────────────────
+# [open] - which opener(s) handle which files. First entry in `use` is the default,
+# the rest show up in the "Open with" menu. Match by `url` (filename glob) or `mime`.
+# NOTE: `name = ...` is now `url = ...`
+# ─────────────────────────────────────────────
+[open]
+rules = [
+	{ url = "*/", use = [ "edit", "open", "reveal" ] },                      # folders
+
+	# Code by extension FIRST: some get mis-detected by mime (e.g. .ts is seen as video/mp2t)
+	{ url = "*.{ts,tsx,js,jsx,mjs,cjs,py,c,h,cpp,cc,hpp,cs,java,kt,go,rs,rb,php,swift,lua,pl,r,sql,sh,bash,zsh,fish,ps1,html,htm,css,scss,sass,less,vue,svelte,json,jsonc,yaml,yml,toml,ini,conf,cfg,xml,md,txt,tex,csv,env,lock,log,diff,patch,gradle,cmake,make,mk,dockerfile,gitignore}", use = [ "nano", "edit", "reveal" ] },
+	{ url = "*/{Makefile,Dockerfile,CMakeLists.txt,.bashrc,.zshrc,.profile,.gitconfig,.env}", use = [ "nano", "edit", "reveal" ] },
+
+	{ mime = "text/*", use = [ "nano", "edit", "reveal" ] },
+	{ mime = "image/*", use = [ "loupe", "open", "reveal" ] },                # -> Loupe
+	{ mime = "{audio,video}/*", use = [ "play", "reveal" ] },                # -> VLC
+
+	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", use = [ "extract", "reveal" ] },
+
+	{ mime = "application/{json,ndjson}", use = [ "nano", "edit", "reveal" ] },
+	{ mime = "*/javascript", use = [ "nano", "edit", "reveal" ] },
+	{ mime = "inode/empty", use = [ "nano", "edit", "reveal" ] },
+
+	{ url = "*", use = [ "open", "reveal" ] },                               # fallback
+]
+
+# ─────────────────────────────────────────────
+# [tasks] - background job limits
+# The old micro_workers / macro_workers are gone, replaced by the five below.
+# Left commented so Yazi's own defaults apply; uncomment to override.
+# ─────────────────────────────────────────────
+[tasks]
+# file_workers    = 3                 # concurrent copy/move/delete operations
+# plugin_workers  = 5                 # concurrent plugin tasks
+# fetch_workers   = 5                 # concurrent fetch tasks (e.g. mime lookup)
+# preload_workers = 5                 # concurrent preload tasks (image/video/pdf caches)
+# process_workers = 5                 # concurrent external processes
+bizarre_retry    = 3                  # retries on weird failures
+image_alloc      = 2147483648         # max memory (bytes) to decode one image, 0 = unlimited
+image_bound      = [ 5000, 5000 ]     # max [width, height] in px to decode, 0 = unlimited
+suppress_preload = false              # true = hide preload tasks from the task list / quit prompt
+
+# ─────────────────────────────────────────────
+# [plugin] - previewers / preloaders / fetchers / spotters
+# Removed: your old file re-declared ALL the defaults using the old `name =` key.
+# Defaults are built in now. To add your own, use prepend_/append_ like:
+#
+# [plugin]
+# prepend_previewers = [
+#   { mime = "image/heic", run = "heic" },
+#   { url = "*.raf", run = "raf" },
+# ]
+# append_previewers = [ { url = "*", run = "binary" } ]
+# (same pattern: prepend_preloaders / append_preloaders / prepend_fetchers / append_fetchers)
+# ─────────────────────────────────────────────
+
+# ─────────────────────────────────────────────
+# [input] - popup input boxes: cd, create, rename, filter, find, search, shell
+# <name>_title = text, <name>_origin = anchor, <name>_offset = [x, y, width, height]
+# ─────────────────────────────────────────────
+[input]
+cursor_blink = false
+
+cd_title  = "Change directory:"
+cd_origin = "top-center"
+cd_offset = [ 0, 2, 50, 3 ]
+
+create_title  = [ "Create:", "Create (dir):" ]
+create_origin = "top-center"
+create_offset = [ 0, 2, 50, 3 ]
+
+rename_title  = "Rename:"
+rename_origin = "hovered"
+rename_offset = [ 0, 1, 50, 3 ]
+
+filter_title  = "Filter:"
+filter_origin = "top-center"
+filter_offset = [ 0, 2, 50, 3 ]
+
+find_title  = [ "Find next:", "Find previous:" ]
+find_origin = "top-center"
+find_offset = [ 0, 2, 50, 3 ]
+
+search_title  = "Search via {n}:"      # {n} = current search engine name
+search_origin = "top-center"
+search_offset = [ 0, 2, 50, 3 ]
+
+shell_title  = [ "Shell:", "Shell (block):" ]
+shell_origin = "top-center"
+shell_offset = [ 0, 2, 50, 3 ]
+
+# ─────────────────────────────────────────────
+# [confirm] - confirmation dialogs: trash, delete, overwrite, quit
+# ─────────────────────────────────────────────
+[confirm]
+trash_title  = "Trash {n} selected file{s}?"
+trash_origin = "center"
+trash_offset = [ 0, 0, 70, 20 ]
+
+delete_title  = "Permanently delete {n} selected file{s}?"
+delete_origin = "center"
+delete_offset = [ 0, 0, 70, 20 ]
+
+overwrite_title   = "Overwrite file?"
+overwrite_content = "Will overwrite the following file:"
+overwrite_origin  = "center"
+overwrite_offset  = [ 0, 0, 50, 15 ]
+
+quit_title   = "Quit?"
+quit_content = "The following tasks are still running, are you sure you want to quit?"
+quit_origin  = "center"
+quit_offset  = [ 0, 0, 50, 15 ]
+
+# ─────────────────────────────────────────────
+# [pick] - the "Open with" menu
+# ─────────────────────────────────────────────
+[pick]
+open_title  = "Open with:"
+open_origin = "hovered"
+open_offset = [ 0, 1, 50, 7 ]
+
+# ─────────────────────────────────────────────
+# [which] - the keybinding hint popup
+# ─────────────────────────────────────────────
+[which]
+sort_by        = "none"               # none | key | desc
+sort_sensitive = false
+sort_reverse   = false
+sort_translit  = false

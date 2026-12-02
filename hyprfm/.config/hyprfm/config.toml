@@ -1,0 +1,58 @@
+[appearance]
+anim_curve_enter = 'OutCubic'
+anim_curve_exit = 'InCubic'
+anim_curve_transition = 'Bezier'
+anim_duration = 200
+anim_duration_fast = 100
+anim_duration_slow = 350
+animations_enabled = true
+radius_large = 10
+radius_medium = 6
+radius_small = 3
+transparency_enabled = true
+transparency_level = 1.0
+
+[bookmarks]
+
+[context_menu]
+
+[general]
+dark_theme = 'rose-pine-dawn'
+default_view = 'grid'
+dependency_startup_check = true
+font_family = 'JetBrains Mono Medium'
+hidden_last = false
+icon_theme = 'Adwaita'
+light_theme = 'monokai-pro'
+remember_sort_per_folder = true
+right_click_to_edit_path = true
+show_hidden = false
+single_click_opens_folders = false
+sort_ascending = true
+sort_by = 'name'
+split_orientation = 'vertical'
+theme = 'rose-pine'
+
+[list_view]
+column_widths = { modified = 140, size = 110, type = 80 }
+columns = [ 'name', 'size', 'modified', 'type' ]
+
+[miller_view]
+current_fraction = 0.5
+parent_fraction = 0.20000000000000001
+
+[saved_splits]
+
+[shortcuts]
+rename = 'R'
+
+[sidebar]
+auto_hide_width = 700
+hidden_quick_access = [ 'Pictures', 'Downloads' ]
+position = 'left'
+visible = true
+width = 200
+
+[window]
+button_layout = ':close'
+show_controls = true

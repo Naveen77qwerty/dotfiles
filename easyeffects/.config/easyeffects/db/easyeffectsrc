@@ -1,0 +1,15 @@
+[EffectsPipelines]
+bypass=true
+
+[StreamInputs]
+inputDevice=bluez_input.FB:2B:73:F0:79:A7
+
+[StreamOutputs]
+outputDevice=bluez_output.FB_2B_73_F0_79_A7.1
+plugins=bass_enhancer#0,bass_loudness#0,autogain#0
+visiblePage=pluginsPage
+visiblePlugin=autogain#0
+
+[Window]
+height=1019
+width=936

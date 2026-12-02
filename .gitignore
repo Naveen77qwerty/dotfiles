@@ -1,0 +1,22 @@
+# Temporary and backup files
+*.bak
+*.tmp
+*~
+*.swp
+*.swo
+
+# Logs and caches
+*.log
+.cache/
+.cache-*/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*credentials*
+*token*
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db

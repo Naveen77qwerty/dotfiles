@@ -1,0 +1,6 @@
+hyprmod
+hypr-kdeconnect-fix-git
+spotify
+visual-studio-code-bin
+zen-browser-bin
+brave-origin-bin

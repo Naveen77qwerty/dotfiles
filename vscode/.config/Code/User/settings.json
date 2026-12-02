@@ -1,0 +1,184 @@
+{
+  "editor.fontFamily": "JetBrains Mono Light",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 14,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.minimap.enabled": false,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.formatOnSave": true,
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": [
+          "source",
+          "text"
+        ],
+        "settings": {
+          "fontStyle": "italic",
+        },
+      },
+    ],
+  },
+  "synthwave84.brightness": 1.0,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "workbench.iconTheme": "a-file-icon-vscode",
+  "workbench.productIconTheme": "icons-carbon",
+  "workbench.colorTheme": "Sequoia Moonlight",
+  "workbench.startupEditor": "none",
+  "workbench.activityBar.location": "top",
+  "workbench.sideBar.location": "right",
+  "workbench.editorAssociations": {
+    "*.docx": "cweijan.officeViewer",
+    "*.c": "default",
+  },
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.compactFolders": false,
+  "debug.onTaskErrors": "debugAnyway",
+  "security.workspace.trust.untrustedFiles": "open",
+  "haskell.manageHLS": "GHCup",
+  "terminal.integrated.defaultProfile.linux": "fish",
+  "terminal.integrated.profiles.linux": {
+    "fish": {
+      "path": "/bin/fish",
+    },
+  },
+  "terminal.integrated.shellIntegration.enabled": true,
+  "terminal.integrated.shellIntegration.environmentReporting": true,
+  "terminal.integrated.shellIntegration.decorationsEnabled": "both",
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "terminal.integrated.fontFamily": "JetBrains Mono Light",
+  "terminal.integrated.fontSize": 13,
+  "terminal.integrated.commandsToSkipShell": [
+    "matlab.interrupt"
+  ],
+  "git.autofetch": true,
+  "git.autofetchPeriod": 60,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "gitlens.ai.model": "gemini:gemini-3-flash-preview",
+  "gitlens.ai.gitkraken.model": "gemini:gemini-2.5-flash",
+  "gitlens.menus": {
+    "editor": {
+      "blame": true,
+      "clipboard": true,
+      "compare": true,
+      "history": true,
+      "remote": true,
+    },
+    "editorGroup": {
+      "blame": true,
+      "compare": true,
+    },
+    "editorGutter": {
+      "compare": true,
+      "remote": true,
+      "share": true,
+    },
+    "editorTab": {
+      "clipboard": true,
+      "compare": true,
+      "history": true,
+      "remote": true,
+    },
+    "explorer": {
+      "clipboard": true,
+      "compare": true,
+      "history": true,
+      "remote": true,
+    },
+    "ghpr": {
+      "worktree": true,
+    },
+    "scm": {
+      "graph": true,
+      "visualHistory": true,
+    },
+    "scmRepositoryInline": {
+      "generateCommitMessage": true,
+      "graph": true,
+      "stash": true,
+    },
+    "scmRepository": {
+      "authors": true,
+      "generateCommitMessage": true,
+      "graph": true,
+      "patch": true,
+      "stash": true,
+      "visualHistory": true,
+    },
+    "scmGroupInline": {
+      "stash": true,
+    },
+    "scmGroup": {
+      "compare": true,
+      "openClose": true,
+      "patch": true,
+      "stash": true,
+    },
+    "scmItemInline": {
+      "stash": false,
+    },
+    "scmItem": {
+      "clipboard": true,
+      "compare": true,
+      "history": true,
+      "patch": true,
+      "remote": true,
+      "share": true,
+      "stash": true,
+    },
+  },
+  "chat.tips.enabled": false,
+  "claudeCode.preferredLocation": "panel",
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--completion-style=detailed",
+    "--query-driver=/usr/bin/gcc,/usr/bin/g++,/usr/bin/clang,/usr/bin/clang++",
+  ],
+  "jupyter.askForKernelRestart": false,
+  "plantuml.commandArgs": [
+    "-Playout=smetana"
+  ],
+  "gitlens.views.scm.grouped.views": {
+    "commits": true,
+    "branches": true,
+    "remotes": true,
+    "stashes": true,
+    "tags": true,
+    "worktrees": true,
+    "contributors": true,
+    "fileHistory": false,
+    "repositories": true,
+    "searchAndCompare": false,
+    "launchpad": true,
+  },
+  "gitlens.graph.details.location": "auto",
+  "extensions.supportAgentsWindow": {
+    "monokai.theme-monokai-pro-vscode": true,
+  },
+  "redhat.telemetry.enabled": true,
+  "window.menuBarVisibility": "compact",
+  "json.schemas": [],
+  "vscode_custom_css.imports": [
+    "file:///home/maverick/.vscode/extensions/brandonkirbyson.vscode-animations-2.0.9/dist/updateHandler.js",
+  ],
+  "python.defaultInterpreterPath": "/home/maverick/.venvs/jupyter/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "ruff.lint.enable": true,
+  "ruff.format.args": [
+    "--line-length=88"
+  ],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  "python-envs.terminal.autoActivationType": "off",
+  "python.terminal.activateEnvironment": false
+}
