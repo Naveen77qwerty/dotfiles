@@ -354,7 +354,7 @@ blur_intensity = 0.19999999552965164
 fingerprint = false
 monitors = [ "eDP-1", "DP-1", "HDMI-A-1" ]
 tint_intensity = 0.35999999195337296
-transition = [ "honeycomb", "pixel" ]
+transition = [ "pixel" ]
 transition_duration = 800
 
 [lockscreen_widgets]
@@ -646,7 +646,7 @@ wallpaper_scheme = "m3-monochrome"
 
 [wallpaper]
 per_monitor_directories = true
-transition = [ "honeycomb", "pixel" ]
+transition = [ "pixel" ]
 transition_duration = 1000
 transition_on_startup = true
 

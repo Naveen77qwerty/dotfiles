@@ -13,3 +13,7 @@ fish_add_path "$HOME/.opencode/bin"
 
 # Hermes Agent command
 fish_add_path "$HOME/.local/bin"
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/maverick/.local/bin" $PATH

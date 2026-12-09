@@ -119,8 +119,8 @@ hl.bind(mainMod .. " + I",         hl.dsp.exec_cmd(noctCall .. "brightness-up"),
 hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd(noctCall .. "brightness-down"), { locked = true, repeating = true })
 
 -- KeyBoard BackLight
-hl.bind(mainMod .."+ K", function()
-    hl.dispatch(hl.dsp.exec_cmd(os.getenv("$HOME").."/.config/hypr/scripts/kbd-backlight.sh"))
+hl.bind(mainMod .. " + K", function()
+    hl.dispatch(hl.dsp.exec_cmd(os.getenv("HOME").."/.config/hypr/scripts/kbd-backlight.sh"))
 end)
 
 
